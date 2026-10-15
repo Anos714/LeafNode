@@ -1,0 +1,17 @@
+version: 2
+project_name: leafnode
+builds:
+  - id: leaf
+    main: .
+    binary: leaf
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+archives:
+  - name_template: "leafnode_{{ .Os }}_{{ .Arch }}"
+    files: [README.md]
+checksum:
+  name_template: checksums.txt
+snapshot:
+  version_template: "{{ .Version }}-next"
